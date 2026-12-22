@@ -24,7 +24,7 @@ reboot, and resets everything to a clean snapshot for the next attempt.
   counts. Every task is checked on the machines and scored in points.
 - **Clean resets in seconds:** every VM has a snapshot of the clean state
 - **Safe on your host:** it only touches VMs and network objects it created itself
-- **No subscription needed:** AlmaLinux 10 is built from the same sources as RHEL 10
+- **No subscription needed:** AlmaLinux 10 is compatible with RHEL 10
 
 Tested end to end on Proxmox VE 9: build, unsolved exam (0/300), solved exam (300/300 after
 the reboot), reset and cleanup.
@@ -92,7 +92,11 @@ reboots node1 and node2, because in the exam everything has to survive a reboot.
 
   11. node1: web server
     ✓ 10/10  http://node1.lab.example:82/ shows the page (tested from utility)
-    ✗  0/5   httpd starts at boot and serves the page with SELinux enforcing
+    ✓  5/5   httpd starts at boot and serves the page with SELinux enforcing
+
+  21. node2: swap
+    ✗  0/10  a 512 MiB swap partition on /dev/vdc is active
+    ✓  5/5   appvg on /dev/vdc1 is untouched
 
   Score: 255 of 300 points (85%), passing needs 70%  ->  PASSED
 ```
